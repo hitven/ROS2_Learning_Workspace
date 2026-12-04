@@ -1,0 +1,123 @@
+<?xml version="1.0" ?>
+<robot name="panda_gazebo" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- 复用 MoveIt 已经提供的 Panda 几何和关节定义 -->
+  <xacro:include filename="$(find day13_gazebo_pick_place)/urdf/panda_gazebo_body.urdf" />
+
+
+  <!-- Gazebo 通过这个 ros2_control 系统读取命令并回传关节状态 -->
+  <ros2_control name="PandaGazeboSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+
+    <joint name="panda_joint1">
+      <command_interface name="position" />
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="panda_joint2">
+      <command_interface name="position" />
+      <state_interface name="position"><param name="initial_value">-0.785</param></state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="panda_joint3">
+      <command_interface name="position" />
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="panda_joint4">
+      <command_interface name="position" />
+      <state_interface name="position"><param name="initial_value">-2.356</param></state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="panda_joint5">
+      <command_interface name="position" />
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="panda_joint6">
+      <command_interface name="position" />
+      <state_interface name="position"><param name="initial_value">1.571</param></state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="panda_joint7">
+      <command_interface name="position" />
+      <state_interface name="position"><param name="initial_value">0.785</param></state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+
+    <joint name="panda_finger_joint1">
+      <command_interface name="effort" />
+      <state_interface name="position"><param name="initial_value">0.035</param></state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="panda_finger_joint2">
+      <param name="mimic">panda_finger_joint1</param>
+      <param name="multiplier">1</param>
+      <command_interface name="effort" />
+      <state_interface name="position"><param name="initial_value">0.035</param></state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+  </ros2_control>
+
+  <gazebo reference="panda_link1">
+    <maxContacts>0</maxContacts>
+  </gazebo>
+  <gazebo reference="panda_link2">
+    <maxContacts>0</maxContacts>
+  </gazebo>
+  <gazebo reference="panda_link3">
+    <maxContacts>0</maxContacts>
+  </gazebo>
+  <gazebo reference="panda_link4">
+    <maxContacts>0</maxContacts>
+  </gazebo>
+  <gazebo reference="panda_link5">
+    <maxContacts>0</maxContacts>
+  </gazebo>
+  <gazebo reference="panda_link6">
+    <maxContacts>0</maxContacts>
+  </gazebo>
+  <gazebo reference="panda_link7">
+    <maxContacts>0</maxContacts>
+  </gazebo>
+  <!-- 提高手指接触稳定性和摩擦，便于短时间完成物理抓取 -->
+  <gazebo reference="panda_leftfinger">
+    <mu1>5.0</mu1>
+    <mu2>5.0</mu2>
+    <kp>10000</kp>
+    <kd>10</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>0.05</maxVel>
+  </gazebo>
+  <gazebo reference="panda_rightfinger">
+    <mu1>5.0</mu1>
+    <mu2>5.0</mu2>
+    <kp>10000</kp>
+    <kd>10</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>0.05</maxVel>
+  </gazebo>
+  <gazebo reference="panda_hand">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+  </gazebo>
+
+  <!-- Gazebo 插件在模型生成时创建设备并加载控制器配置 -->
+  <gazebo>
+    <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+      <parameters>$(find day13_gazebo_pick_place)/config/controllers.yaml</parameters>
+      <robot_param>robot_description</robot_param>
+      <robot_param_node>robot_state_publisher</robot_param_node>
+    </plugin>
+  </gazebo>
+</robot>

@@ -1,0 +1,6 @@
+int32[] values
+---
+int64 sum
+float64 average
+int32 min
+int32 max

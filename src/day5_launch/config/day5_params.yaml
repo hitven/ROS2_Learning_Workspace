@@ -1,0 +1,4 @@
+/robot_main/chatter:
+  ros__parameters:
+    message_prefix: MainRobot
+    publish_rate: 1.0

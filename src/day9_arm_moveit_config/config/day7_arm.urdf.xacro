@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="day7_arm">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import day7_arm urdf file -->
+    <xacro:include filename="$(find day7_control)/urdf/day7_arm.urdf" />
+
+    <!-- Import control_xacro -->
+
+
+
+</robot>

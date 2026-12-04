@@ -1,0 +1,28 @@
+build/
+install/
+log/
+
+# Local package excluded from the public repository
+src/ur5_lab_control/
+
+# Python
+**/__pycache__/
+*.py[cod]
+**/*.egg-info/
+.pytest_cache/
+
+# Editors and local files
+.vscode/
+.idea/
+*.swp
+*~
+
+# ROS bags and generated data
+*.bag
+*.db3
+*.mcap
+# Generated from xacro
+src/day7_control/urdf/day7_arm.urdf
+
+# Windows metadata
+*:Zone.Identifier

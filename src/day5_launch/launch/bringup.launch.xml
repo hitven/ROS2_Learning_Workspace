@@ -1,0 +1,28 @@
+<launch>
+  <!-- 可以从命令行覆盖的 launch 参数 -->
+  <arg name="publish_rate" default="1.0" />
+
+  <group>
+    <!-- 该组内节点自动使用 /robot_a 命名空间 -->
+    <push-ros-namespace namespace="robot_a" />
+
+    <node pkg="day5_launch" exec="chatter" output="screen">
+      <param name="message_prefix" value="RobotA" />
+      <param name="publish_rate" value="$(var publish_rate)" />
+    </node>
+
+    <node pkg="day5_launch" exec="echo" output="screen" />
+  </group>
+
+  <group>
+    <!-- 第二组使用独立的 /robot_b 命名空间 -->
+    <push-ros-namespace namespace="robot_b" />
+
+    <node pkg="day5_launch" exec="chatter" output="screen">
+      <param name="message_prefix" value="RobotB" />
+      <param name="publish_rate" value="$(var publish_rate)" />
+    </node>
+
+    <node pkg="day5_launch" exec="echo" output="screen" />
+  </group>
+</launch>

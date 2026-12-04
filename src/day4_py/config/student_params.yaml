@@ -1,0 +1,4 @@
+/student_status_publisher:
+  ros__parameters:
+    student_name: Ven
+    score_increment: 5.0

@@ -1,0 +1,37 @@
+controller_manager:
+  ros__parameters:
+    # controller_manager 的控制更新频率
+    update_rate: 100
+
+    # 声明要由 controller_manager 管理的控制器
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+joint_state_broadcaster:
+  ros__parameters:
+    use_sim_time: false
+
+arm_controller:
+  ros__parameters:
+    # 这个轨迹控制器负责两个关节
+    joints:
+      - joint1
+      - joint2
+
+    # 控制器向硬件写入位置命令
+    command_interfaces:
+      - position
+
+    # 控制器读取位置和速度状态
+    state_interfaces:
+      - position
+      - velocity
+
+    # 必须同时提供所有关节目标
+    allow_partial_joints_goal: false
+
+    # mock hardware 下直接使用开环位置命令
+    open_loop_control: true
